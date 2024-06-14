@@ -15,7 +15,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.java.version>21</project.java.version>
+        <project.java.version>1.8</project.java.version>
     </properties>
 
     <dependencies>
@@ -28,7 +28,6 @@
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
             <version>3.4.1</version>
-            <classifier>no-natives</classifier>
         </dependency>
     </dependencies>
 
