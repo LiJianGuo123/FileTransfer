@@ -10,6 +10,8 @@ public class FilePacket extends Packet {
 
 	File file;
 
+	long fileLength;
+
 	int ACK;
 
 	@Override
@@ -22,10 +24,12 @@ public class FilePacket extends Packet {
 
 	public FilePacket(File file) {
 		this.file = file;
+		this.fileLength = file.length();
 	}
 
 	public FilePacket(File file, int ACK) {
 		this.file = file;
+		this.fileLength = file.length();
 		this.ACK = ACK;
 	}
 
@@ -43,5 +47,13 @@ public class FilePacket extends Packet {
 
 	public void setACK(int ACK) {
 		this.ACK = ACK;
+	}
+
+	public long getFileLength() {
+		return fileLength;
+	}
+
+	public void setFileLength(long fileLength) {
+		this.fileLength = fileLength;
 	}
 }

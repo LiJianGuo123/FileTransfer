@@ -27,6 +27,14 @@ public class LoginPacket extends Packet {
 
 	boolean exec = false;
 
+	public void flush() {
+		this.exec = false;
+		this.fileName = null;
+		this.fileLength = 0;
+		this.readLength = 0;
+		this.fileOutputStream = null;
+	}
+
 	@Override
 	public Byte getCommand() {
 		return LOGIN_PACKET_REQUEST;

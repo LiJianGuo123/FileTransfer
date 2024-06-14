@@ -53,9 +53,10 @@ public class FileReceiveServerHandler extends ChannelInboundHandlerAdapter {
 	private void sendComplete(LoginPacket loginPacket) throws IOException {
 		if (loginPacket.getReadLength() >= loginPacket.getFileLength()) {
 			log.info("文件接收完成...");
-			loginPacket.setExec(false);
-			loginPacket.setReadLength(0);
-			loginPacket.getFileOutputStream().close();
+			if(loginPacket.getFileOutputStream() != null){
+				loginPacket.getFileOutputStream().close();
+			}
+			loginPacket.flush();
 		}
 	}
 
