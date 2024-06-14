@@ -3,6 +3,7 @@ package com.xiaoliu.handler;
 import com.xiaoliu.codec.Codec;
 import com.xiaoliu.protocol.FilePacket;
 import com.xiaoliu.protocol.Packet;
+import com.xiaoliu.window.MainWindow;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
@@ -43,6 +44,7 @@ public class FileSendClientHandler extends ChannelInboundHandlerAdapter {
 		ctx.writeAndFlush(fileRegion).addListener(future -> {
 			if (future.isSuccess()) {
 				log.info("{} 发送完成...", file.getName());
+				MainWindow.notify("文件发送完成：" + file.getName());
 			}
 		});
 	}

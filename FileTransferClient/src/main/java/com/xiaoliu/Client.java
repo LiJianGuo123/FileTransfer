@@ -7,6 +7,7 @@ import com.xiaoliu.handler.FileSendClientHandler;
 import com.xiaoliu.handler.LoginResponseHandler;
 import com.xiaoliu.protocol.FilePacket;
 import com.xiaoliu.protocol.request.LoginPacket;
+import com.xiaoliu.window.MainWindow;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
@@ -73,9 +74,10 @@ public class Client {
             log.info("连接服务器成功");
             Channel channel = future.channel();
             joinCluster(channel);
-
+            MainWindow.setStatus(0);
         } else {
             log.info("连接服务器失败");
+            MainWindow.setStatus(1);
         }
 
         future.channel().closeFuture().sync();

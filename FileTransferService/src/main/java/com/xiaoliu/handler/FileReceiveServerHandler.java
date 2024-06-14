@@ -27,7 +27,7 @@ public class FileReceiveServerHandler extends ChannelInboundHandlerAdapter {
 		ByteBuf byteBuf = (ByteBuf) msg;
 		int type = byteBuf.getInt(0);
 		if (type != Codec.TYPE) {
-			loginPacket.setReadLength(loginPacket.getReadLength()+byteBuf.readableBytes());
+			loginPacket.setReadLength(loginPacket.getReadLength() + byteBuf.readableBytes());
 			//readLength += byteBuf.readableBytes();
 			writeToFile(byteBuf, loginPacket.getFileOutputStream());
 			sendComplete(loginPacket);
@@ -43,14 +43,16 @@ public class FileReceiveServerHandler extends ChannelInboundHandlerAdapter {
 		byteBuf.release();
 	}
 
-	private void sendComplete(long readLength) throws IOException {
-		if (readLength >= fileLength) {
-			log.info("文件接收完成.....");
-			outputStream.close();
-		}
-	}
+//	private void sendComplete(long readLength) throws IOException {
+//		if (readLength >= fileLength) {
+//			log.info("文件接收完成.....");
+//			outputStream.close();
+//		}
+//	}
 
 	private void sendComplete(LoginPacket loginPacket) throws IOException {
+		log.debug("ReadLength {}", loginPacket.getReadLength());
+		log.debug("FileLength {}", loginPacket.getFileLength());
 		if (loginPacket.getReadLength() >= loginPacket.getFileLength()) {
 			log.info("文件接收完成...");
 			if(loginPacket.getFileOutputStream() != null){

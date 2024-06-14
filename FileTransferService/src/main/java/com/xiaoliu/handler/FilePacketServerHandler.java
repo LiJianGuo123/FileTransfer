@@ -26,7 +26,7 @@ public class FilePacketServerHandler extends SimpleChannelInboundHandler<FilePac
 		loginPacket.setExec(true);
 		loginPacket.setFileName(file.getName());
 		loginPacket.setFileLength(packet.getFileLength());
-		loginPacket.setFileOutputStream(new FileOutputStream(new File("c:/temp/server-receive-" + file.getName())));
+		loginPacket.setFileOutputStream(new FileOutputStream(new File("./service-receive-" + file.getName())));
 //		FileReceiveServerHandler.fileLength = file.length();
 //		FileReceiveServerHandler.outputStream = new FileOutputStream(
 //                new File("./server-receive-" + file.getName())
