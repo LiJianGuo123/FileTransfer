@@ -4,7 +4,7 @@
     <parent>
         <groupId>com.xiaoliu</groupId>
         <artifactId>FileTransfer</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.1</version>
     </parent>
 
     <artifactId>FileTransferService</artifactId>
@@ -22,7 +22,7 @@
         <dependency>
             <groupId>com.xiaoliu</groupId>
             <artifactId>FileTransferCommon</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.1</version>
         </dependency>
     </dependencies>
 
@@ -70,30 +70,6 @@
                         <goals>
                             <goal>single</goal>
                         </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>io.github.fvarrui</groupId>
-                <artifactId>javapackager</artifactId>
-                <version>1.7.5</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>package</goal>
-                        </goals>
-                        <configuration>
-                            <!-- mandatory -->
-                            <mainClass>com.xiaoliu.Server</mainClass>
-                            <!-- optional -->
-                            <bundleJre>true</bundleJre>
-                            <generateInstaller>true</generateInstaller>
-                            <administratorRequired>false</administratorRequired>
-                            <platform>windows</platform>
-                            <displayName>netty</displayName>
-                            <description>服务端软件</description>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
