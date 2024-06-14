@@ -27,7 +27,7 @@
     </dependencies>
 
     <build>
-        <finalName>sane-service-v${project.version}</finalName>
+        <finalName>NettyService-v${project.version}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
